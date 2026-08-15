@@ -1,0 +1,22 @@
+{
+  "name": "rubiks-cube-solver",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "三阶魔方还原助手：点击录入状态 → Kociemba 最优求解 → 逐步指引还原",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node test/core.test.mjs && node test/ui.test.mjs"
+  },
+  "dependencies": {
+    "kociemba": "^1.0.1",
+    "three": "^0.185.1"
+  },
+  "devDependencies": {
+    "isomorphic-git": "^1.41.4",
+    "jsdom": "^30.0.1",
+    "vite": "^8.2.1"
+  }
+}

@@ -1,0 +1,30 @@
+# 依赖
+node_modules/
+
+# 构建产物
+dist/
+
+# npm 本地缓存（沙箱环境使用）
+.npm-cache/
+
+# 测试 / 浏览器临时文件
+.chrome-test*/
+cht-*/
+edg-*/
+
+# 系统文件
+Thumbs.db
+.DS_Store
+
+# 日志
+*.log
+npm-debug.log*
+
+# 本机 TLS 拦截工具 CA（不提交）
+.steamtools-ca.pem
+
+# 沙箱环境专用文件（不提交）
+.gitconfig
+.git-credentials
+MinGit.zip
+scripts/

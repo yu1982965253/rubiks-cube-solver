@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>三阶魔方还原助手</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="app-header">
+      <h1>🧊 三阶魔方还原助手</h1>
+      <p class="subtitle">点击录入实体魔方状态，按 Kociemba 两阶段算法给出接近最优（通常 20 步以内）的还原步骤，并逐步指导你完成还原</p>
+    </header>
+
+    <main class="layout">
+      <section class="stage">
+        <div id="cube3d" class="cube3d"></div>
+        <div id="solver-status" class="solver-status">求解器启动中…</div>
+      </section>
+
+      <aside class="panel">
+        <nav class="tabs">
+          <button id="tab-input" class="tab active">① 录入状态</button>
+          <button id="tab-guide" class="tab" disabled title="完成录入并求解后可用">② 还原指引</button>
+        </nav>
+
+        <!-- 录入 -->
+        <div id="view-input" class="tabview">
+          <div class="section">
+            <h3>1. 选择颜色</h3>
+            <div id="palette" class="palette"></div>
+          </div>
+          <div class="section">
+            <h3>2. 对照实体魔方，点击展开图或 3D 视图中的色块涂色</h3>
+            <div id="net" class="net"></div>
+            <p class="tip">提示：展开图与 3D 视图是同步的；拖拽 3D 视图可旋转查看背面。</p>
+          </div>
+          <div class="section">
+            <h3>3. 颜色数量检查</h3>
+            <div id="counts" class="counts"></div>
+          </div>
+          <div class="actions">
+            <button id="btn-clear" class="btn ghost">重置</button>
+            <button id="btn-scramble" class="btn ghost">随机打乱（测试）</button>
+            <button id="btn-solve" class="btn primary" disabled>开始还原</button>
+          </div>
+          <div id="input-msg" class="msg"></div>
+        </div>
+
+        <!-- 指引 -->
+        <div id="view-guide" class="tabview hidden">
+          <div class="section step-head">
+            <div id="step-progress" class="step-progress">—</div>
+            <div class="step-row">
+              <div id="step-move" class="step-move">—</div>
+              <div id="step-desc" class="step-desc"></div>
+            </div>
+            <div id="step-hint" class="step-hint"></div>
+          </div>
+          <div class="section">
+            <h3>还原步骤</h3>
+            <div id="moves-list" class="moves-list"></div>
+          </div>
+          <div class="actions">
+            <button id="btn-prev" class="btn ghost" disabled>← 上一步</button>
+            <button id="btn-replay" class="btn ghost">↻ 重播本步</button>
+            <button id="btn-next" class="btn primary" disabled>下一步（我已转好）✓</button>
+          </div>
+          <div id="guide-msg" class="msg"></div>
+        </div>
+      </aside>
+    </main>
+
+    <div id="overlay" class="overlay hidden">
+      <div class="overlay-box">
+        <div id="overlay-title" class="overlay-title">…</div>
+        <div id="overlay-detail" class="overlay-detail"></div>
+        <div class="progress"><div id="overlay-bar" class="progress-bar"></div></div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
